@@ -1,0 +1,1013 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0a12">
+<meta name="description" content="NEXCODE — next-generation local tools.">
+
+<title>NEXCODE — Next Generation</title>
+
+<style>
+:root {
+    --bg: #0b0a12;
+    --panel: #15111f;
+    --line: #30263f;
+    --purple: #a56aff;
+    --purple2: #7136c9;
+    --text: #f5f0ff;
+    --muted: #aaa1ba;
+    --green: #65df9a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ANIMATED BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 70% 0%, #27133f 0%, transparent 50%),
+        radial-gradient(ellipse at 0% 80%, #17102b 0%, transparent 55%),
+        var(--bg);
+}
+
+.orb {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .17;
+    background: #913cff;
+    animation: floatOrb 18s ease-in-out infinite alternate;
+}
+
+.orb.one {
+    top: -180px;
+    left: 15%;
+}
+
+.orb.two {
+    right: -200px;
+    top: 40%;
+    background: #5423a8;
+    animation-delay: -8s;
+}
+
+.orb.three {
+    bottom: -250px;
+    left: 30%;
+    background: #a33aff;
+    animation-delay: -13s;
+}
+
+@keyframes floatOrb {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(100px, 70px) scale(1.2);
+    }
+    100% {
+        transform: translate(-60px, 130px) scale(.9);
+    }
+}
+
+.wrap {
+    width: min(1100px, calc(100% - 40px));
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+.nav {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+.logo {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #8053ba;
+    border-radius: 12px;
+    background: #24163a;
+    color: #c7a5ff;
+    font-size: 25px;
+    box-shadow: 0 0 22px #a56aff25;
+    transition: .3s;
+}
+
+.brand:hover .logo {
+    transform: rotate(-8deg) scale(1.1);
+    box-shadow: 0 0 30px #a56aff75;
+}
+
+.navright {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.navright a {
+    transition: color .25s;
+}
+
+.navright a:hover {
+    color: var(--purple);
+}
+
+.lang {
+    border: 1px solid var(--line);
+    background: #15111f;
+    border-radius: 10px;
+    color: white;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.lang:hover {
+    border-color: var(--purple);
+    box-shadow: 0 0 15px #a56aff35;
+}
+
+/* HERO */
+
+.hero {
+    padding: 110px 0 90px;
+    max-width: 850px;
+    animation: heroEnter 1s ease both;
+}
+
+@keyframes heroEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pill {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 11px;
+    border: 1px solid #6c4c8d;
+    border-radius: 99px;
+    background: #21152f;
+    color: #d8c2ff;
+    font-size: 12px;
+    letter-spacing: .09em;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 12px #65df9a80;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .35;
+        box-shadow: 0 0 2px #65df9a;
+    }
+}
+
+h1 {
+    font-size: clamp(46px, 8vw, 88px);
+    line-height: .99;
+    letter-spacing: -.065em;
+    margin: 25px 0;
+}
+
+h1 span {
+    color: var(--purple);
+    text-shadow: 0 0 35px #a56aff35;
+}
+
+.lead {
+    font-size: 19px;
+    color: #c1b8d0;
+    max-width: 670px;
+}
+
+/* BUTTONS */
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 12px 18px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    font-weight: 650;
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 55%;
+    height: 200%;
+    transform: rotate(25deg);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff45,
+        transparent
+    );
+    transition: left .65s;
+}
+
+.btn:hover::before {
+    left: 150%;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.primary {
+    background: linear-gradient(120deg, #b37aff, #8750db);
+    border-color: #b37aff;
+    color: #150b22;
+    box-shadow: 0 5px 25px #a56aff20;
+}
+
+.primary:hover {
+    box-shadow: 0 8px 35px #a56aff65;
+}
+
+.secondary {
+    background: #171321;
+}
+
+.secondary:hover {
+    border-color: var(--purple);
+    box-shadow: 0 5px 25px #a56aff25;
+}
+
+.hint {
+    font-size: 12px;
+    color: #81788f;
+    margin-top: 13px;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 10px 0 95px;
+}
+
+.card {
+    background: linear-gradient(145deg, #171321e8, #100e17e8);
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    padding: 24px;
+    transition:
+        transform .35s,
+        border-color .35s,
+        box-shadow .35s,
+        opacity .7s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #8750db;
+    box-shadow: 0 15px 40px #00000055,
+                0 0 25px #a56aff12;
+}
+
+.icon {
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    margin-bottom: 7px;
+    font-size: 19px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ABOUT */
+
+.section {
+    padding: 0 0 90px;
+}
+
+.eyebrow {
+    color: #c7a5ff;
+    font-size: 12px;
+    letter-spacing: .15em;
+}
+
+.section h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: -.04em;
+    margin: 8px 0 15px;
+}
+
+.section > p {
+    color: var(--muted);
+    max-width: 700px;
+}
+
+/* TERMINAL */
+
+.terminal {
+    margin-top: 28px;
+    border: 1px solid #49315f;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #08080b;
+    box-shadow:
+        0 15px 55px #00000055,
+        0 0 35px #8e3cff12;
+    transition: box-shadow .4s, border-color .4s;
+}
+
+.terminal:hover {
+    border-color: #8750db;
+    box-shadow:
+        0 15px 55px #00000070,
+        0 0 35px #8e3cff25;
+}
+
+.termhead {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 15px;
+    background: #17131f;
+    color: #bcb1cc;
+    border-bottom: 1px solid #30263f;
+    font: 13px Consolas, monospace;
+}
+
+.window-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #704b94;
+}
+
+.termname {
+    margin-left: 8px;
+}
+
+.termbody {
+    padding: 22px;
+    min-height: 235px;
+    font: 14px/2 Consolas, monospace;
+    color: #c5bbd5;
+    overflow-wrap: anywhere;
+}
+
+.term-line {
+    min-height: 28px;
+    white-space: pre-wrap;
+}
+
+.prompt {
+    color: #a56aff;
+}
+
+.command {
+    color: #eeeeff;
+}
+
+.output {
+    color: #aaa1ba;
+}
+
+.termgreen {
+    color: var(--green);
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: #a56aff;
+    vertical-align: middle;
+    margin-left: 3px;
+    animation: blink .8s steps(2) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* FOOTER */
+
+.foot {
+    border-top: 1px solid #ffffff12;
+    padding: 25px 0 35px;
+    color: #81788f;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.foot b {
+    color: #d7c9eb;
+}
+
+/* MOBILE */
+
+@media(max-width:720px) {
+    .navright a {
+        display: none;
+    }
+
+    .hero {
+        padding: 75px 0 65px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        margin-bottom: 65px;
+    }
+
+    .navright {
+        gap: 8px;
+    }
+
+    .lead {
+        font-size: 17px;
+    }
+
+    .termbody {
+        padding: 15px;
+        font-size: 12px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+</div>
+
+<header class="wrap nav">
+
+    <a class="brand" href="#top">
+        <span class="logo">N</span>
+        <span>NEXCODE</span>
+    </a>
+
+    <nav class="navright">
+        <a href="#features" data-i="featuresLink">Features</a>
+        <a href="#about" data-i="aboutLink">About</a>
+        <button class="lang" id="lang" type="button">Русский</button>
+    </nav>
+
+</header>
+
+<main id="top" class="wrap">
+
+    <section class="hero">
+
+        <span class="pill">
+            <i class="dot"></i>
+            <span data-i="pill">LOCAL · OFFLINE · PRIVATE</span>
+        </span>
+
+        <h1 data-html="headline">
+            Tools for the<br>
+            <span>next generation.</span>
+        </h1>
+
+        <p class="lead" data-i="lead">
+            NEXCODE is a desktop concept focused on practical text
+            encoding, customizable format templates, and a built-in
+            local terminal — with your data staying on your device.
+        </p>
+
+        <div class="actions">
+
+            <a class="btn primary"
+               href="https://github.com/NEX-bitx/NEXCODE/releases/latest"
+               target="_blank"
+               rel="noopener noreferrer"
+               data-i="downloadExe">
+                Download NEXCODE (.exe)
+            </a>
+
+            <a class="btn secondary" href="#features" data-i="explore">
+                Explore NEXCODE ↓
+            </a>
+
+            <a class="btn secondary" href="#about" data-i="learn">
+                Learn about the project
+            </a>
+
+        </div>
+
+        <p class="hint" data-i="hint">
+            The download button redirects you to the GitHub Releases page.
+        </p>
+
+    </section>
+
+    <section id="features" class="grid">
+
+        <article class="card reveal">
+            <div class="icon">🔐</div>
+            <h3 data-i="encryptTitle">Text Encoder</h3>
+            <p data-i="encryptText">
+                Encode and decode text locally in a simple desktop interface.
+            </p>
+        </article>
+
+        <article class="card reveal">
+            <div class="icon">{ }</div>
+            <h3 data-i="editorTitle">Editor</h3>
+            <p data-i="editorText">
+                Create and save JSON templates describing your own encoding variants.
+            </p>
+        </article>
+
+        <article class="card reveal">
+            <div class="icon">▣</div>
+            <h3 data-i="terminalTitle">Local Terminal</h3>
+            <p data-i="terminalText">
+                A CMD-inspired application console.
+            </p>
+        </article>
+
+    </section>
+
+    <section id="about" class="section reveal">
+
+        <span class="eyebrow" data-i="aboutEyebrow">
+            THE IDEA
+        </span>
+
+        <h2 data-i="aboutTitle">
+            NEX means what comes next.
+        </h2>
+
+        <p data-i="aboutText">
+            NEXCODE is part of an idea for next-generation software:
+            focused tools, a consistent visual identity, and a local-first approach.
+            The encoder is an educational obfuscation tool,
+            not a replacement for modern cryptographic security.
+        </p>
+
+        <div class="terminal" id="terminal">
+
+            <div class="termhead">
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+                <span class="termname">NEXCODE / LOCAL STATUS</span>
+            </div>
+
+            <div class="termbody" id="termOutput">
+                <div class="termgreen">NEXCODE TERMINAL v1.0</div>
+                <div class="output">Waiting for initialization...</div>
+                <div class="term-line">
+                    <span class="prompt">NEXCODE&gt;</span>
+                    <span class="cursor"></span>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="wrap foot">
+
+    <span>
+        <b>NEXCODE</b> · Next-generation local tools
+    </span>
+
+    <span data-i="footer">
+        Independent project concept · Not affiliated with Microsoft Windows.
+    </span>
+
+</footer>
+
+<script>
+
+/* LANGUAGE SYSTEM */
+
+const dict = {
+
+    en: {
+        featuresLink: 'Features',
+        aboutLink: 'About',
+
+        pill: 'LOCAL · OFFLINE · PRIVATE',
+
+        headline: 'Tools for the<br><span>next generation.</span>',
+
+        lead: 'NEXCODE is a desktop concept focused on practical text encoding, customizable format templates, and a built-in local terminal — with your data staying on your device.',
+
+        downloadExe: 'Download NEXCODE (.exe)',
+        explore: 'Explore NEXCODE ↓',
+        learn: 'Learn about the project',
+
+        hint: 'The download button redirects you to the GitHub Releases page.',
+
+        encryptTitle: 'Text Encoder',
+        encryptText: 'Encode and decode text locally in a simple desktop interface.',
+
+        editorTitle: 'Editor',
+        editorText: 'Create and save JSON templates describing your own encoding variants.',
+
+        terminalTitle: 'Local Terminal',
+        terminalText: 'A CMD-inspired application console, with a separate experimental HELL mode.',
+
+        aboutEyebrow: 'THE IDEA',
+        aboutTitle: 'NEX means what comes next.',
+
+        aboutText: 'NEXCODE is part of an idea for next-generation software: focused tools, a consistent visual identity, and a local-first approach. The encoder is an educational obfuscation tool, not a replacement for modern cryptographic security.',
+
+        footer: 'Independent project concept · Not affiliated with Microsoft Windows.'
+    },
+
+    ru: {
+        featuresLink: 'Возможности',
+        aboutLink: 'О проекте',
+
+        pill: 'ЛОКАЛЬНО · ОФЛАЙН · ПРИВАТНО',
+
+        headline: 'Инструменты<br><span>следующего поколения.</span>',
+
+        lead: 'NEXCODE — концепция настольного приложения для кодирования текста, шаблонов собственных форматов и встроенного локального терминала. Данные остаются на твоём устройстве.',
+
+        downloadExe: 'Скачать NEXCODE (.exe)',
+        explore: 'Возможности NEXCODE ↓',
+        learn: 'О проекте',
+
+        hint: 'Кнопка скачивания переводит на страницу GitHub Releases.',
+
+        encryptTitle: 'Шифратор текста',
+        encryptText: 'Кодируй и декодируй текст локально в простом настольном интерфейсе.',
+
+        editorTitle: 'Редактор',
+        editorText: 'Создавай и сохраняй JSON-шаблоны для описания собственных вариантов кодирования.',
+
+        terminalTitle: 'Локальный терминал',
+        terminalText: 'Консоль в стиле CMD с отдельным экспериментальным режимом HELL.',
+
+        aboutEyebrow: 'ИДЕЯ',
+        aboutTitle: 'NEX — то, что будет следующим.',
+
+        aboutText: 'NEXCODE — часть идеи программ следующего поколения: узкоспециализированные инструменты, единый визуальный стиль и локальная работа. Встроенный кодировщик — учебный инструмент обфускации, а не замена современной криптографической защите.',
+
+        footer: 'Концепция независимого проекта · Не связана с Microsoft Windows.'
+    }
+
+};
+
+let lang = 'en';
+
+const langButton = document.getElementById('lang');
+
+function setLang(next) {
+
+    lang = next;
+
+    document.documentElement.lang = next;
+
+    document.querySelectorAll('[data-i]').forEach(el => {
+        el.textContent = dict[next][el.dataset.i];
+    });
+
+    document.querySelectorAll('[data-html]').forEach(el => {
+        el.innerHTML = dict[next][el.dataset.html];
+    });
+
+    langButton.textContent = next === 'en' ? 'Русский' : 'English';
+
+    try {
+        localStorage.setItem('nexcode-site-language', next);
+    } catch (e) {}
+
+}
+
+langButton.addEventListener('click', () => {
+    setLang(lang === 'en' ? 'ru' : 'en');
+});
+
+try {
+    const saved = localStorage.getItem('nexcode-site-language');
+
+    if (saved === 'ru') {
+        setLang('ru');
+    }
+} catch (e) {}
+
+
+/* SCROLL REVEAL */
+
+const revealObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+    revealObserver.observe(element);
+});
+
+
+/* ANIMATED TERMINAL */
+
+const terminal = document.getElementById('terminal');
+const termOutput = document.getElementById('termOutput');
+
+const terminalScript = [
+
+    {
+        command: 'status --local',
+        output: [
+            'MODE: OFFLINE',
+            'NETWORK REQUIRED: NO',
+            'STATUS: READY'
+        ]
+    },
+
+    {
+        command: 'system --info',
+        output: [
+            'PROJECT: NEXCODE',
+            'VERSION: 1.0',
+            'ENVIRONMENT: LOCAL'
+        ]
+    },
+
+    {
+        command: 'module --list',
+        output: [
+            '[OK] Text Encoder',
+            '[OK] Template Editor',
+            '[OK] Local Terminal'
+        ]
+    },
+
+    {
+        command: 'nexcode --initialize',
+        output: [
+            'Initializing modules...',
+            'Loading interface...',
+            'All systems operational.'
+        ]
+    },
+
+    {
+        command: 'exit',
+        output: [
+            'SESSION COMPLETED.',
+            'NEXCODE READY.'
+        ]
+    }
+
+];
+
+const sleep = ms =>
+    new Promise(resolve => setTimeout(resolve, ms));
+
+function addTerminalLine(text, className = 'output') {
+
+    const line = document.createElement('div');
+
+    line.className = className;
+    line.textContent = text;
+
+    termOutput.appendChild(line);
+
+    return line;
+}
+
+async function typeCommand(command) {
+
+    const line = document.createElement('div');
+    line.className = 'term-line';
+
+    const prompt = document.createElement('span');
+    prompt.className = 'prompt';
+    prompt.textContent = 'NEXCODE> ';
+
+    const typed = document.createElement('span');
+    typed.className = 'command';
+
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+
+    line.append(prompt, typed, cursor);
+    termOutput.appendChild(line);
+
+    for (const character of command) {
+
+        typed.textContent += character;
+
+        await sleep(38);
+
+    }
+
+    cursor.remove();
+
+    // Simulated Enter key
+    await sleep(350);
+
+}
+
+let terminalStarted = false;
+
+async function runTerminal() {
+
+    if (terminalStarted) return;
+
+    terminalStarted = true;
+
+    termOutput.innerHTML = '';
+
+    addTerminalLine('NEXCODE TERMINAL v1.0', 'termgreen');
+
+    addTerminalLine('Initializing session...', 'output');
+
+    await sleep(800);
+
+    for (const step of terminalScript) {
+
+        await typeCommand(step.command);
+
+        for (const result of step.output) {
+
+            addTerminalLine(result, 'termgreen');
+
+            await sleep(380);
+
+        }
+
+        await sleep(450);
+
+    }
+
+
+    const finalLine = 
+document.createElement('div');
+    finalLine.className = 'term-line';
+
+    const finalText = document.createElement('span');
+    finalText.className = 'prompt';
+    finalText.textContent = 'NEXCODE> ';
+
+    const finalCursor = document.createElement('span');
+    finalCursor.className = 'cursor';
+
+    finalLine.append(finalText, finalCursor);
+    termOutput.appendChild(finalLine);
+
+}
+
+const terminalObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            runTerminal();
+
+            terminalObserver.disconnect();
+
+        }
+
+    });
+
+}, {
+    threshold: 0.35
+});
+
+terminalObserver.observe(terminal);
+
+</script>
+
+</body>
+</html>
